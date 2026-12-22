@@ -10,9 +10,9 @@
     "name": "ipapatch",
     "about": "Patches Sparkle's IPA for sideloading.",
     "repo": "asdfzxcvbn/ipapatch",
-    "release": "v2.1.3",
+    "release": "v2.1.4",
     "asset": "ipapatch.macos-arm64",
-    "sha256": "05df2e7310b041891892cf152ce6bbd93574880bf147b96d775051fad796737f"
+    "sha256": "dd4b107d57808128107f8dc0e471b29d2b616d6239545d6355f31325e2555e14"
   },
   "theos": {
     "name": "Theos",

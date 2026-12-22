@@ -19,7 +19,7 @@
     "about": "Builds NeoFreeBird's tweak.",
     "repo": "theos/theos",
     "branch": "master",
-    "commit": "8167f59de02fd32cf45b16bfcb1330dfa5c9974c"
+    "commit": "2b67467c004c9a679b60053b48349b941f89e5b9"
   },
   "theos-sparkle": {
     "name": "Theos for Sparkle",

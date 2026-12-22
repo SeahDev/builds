@@ -26,7 +26,7 @@
     "about": "Held back on purpose: newer Logos breaks Sparkle's %orig (theos #114). Update only once Sparkle builds with it.",
     "repo": "theos/theos",
     "branch": "master",
-    "commit": "405e5c6ddb288615c030eeaedc6b265aae748285",
+    "commit": "2b67467c004c9a679b60053b48349b941f89e5b9",
     "hold": true
   },
   "roothide-theos": {

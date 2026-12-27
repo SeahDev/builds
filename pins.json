@@ -34,7 +34,7 @@
     "about": "Builds YTKACE's tweak on Linux.",
     "repo": "roothide/theos",
     "branch": "master",
-    "commit": "34f8cfeed8276626a5fcc55b205b10c9f0f1b7fc"
+    "commit": "038e89b60f86d3a680417554acc19aca51b8f07d"
   },
   "theos-sdks": {
     "name": "Theos iOS SDKs",

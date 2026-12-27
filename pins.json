@@ -41,7 +41,7 @@
     "about": "Older iOS SDKs (up to 16.5), for builds that ask for one. NeoFreeBird can still use it by choosing theos-sdks and SDK 16.5.",
     "repo": "theos/sdks",
     "branch": "master",
-    "commit": "0222fd5413cf4b9af096f37b4621afa2688572f7"
+    "commit": "4e758fde09452752d94494591eba65624e4aa56e"
   },
   "ios-sdks": {
     "name": "iOS SDKs (xybp888)",

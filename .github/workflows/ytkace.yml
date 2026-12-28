@@ -66,7 +66,11 @@ jobs:
           REPO: ${{ steps.pins.outputs.repo }}
           COMMIT: ${{ steps.pins.outputs.commit }}
         run: |
-          bash -c "$(curl -fsSL "https://raw.githubusercontent.com/$REPO/$COMMIT/bin/install-theos")"
+          installer="$(mktemp)"
+          trap 'rm -f "$installer"' EXIT
+          curl -fsSL --retry 3 --connect-timeout 10 --max-time 30 \
+            "https://raw.githubusercontent.com/$REPO/$COMMIT/bin/install-theos" -o "$installer"
+          bash "$installer"
           git -C "$THEOS" fetch --quiet origin "$COMMIT"
           git -C "$THEOS" checkout --quiet "$COMMIT"
           git -C "$THEOS" submodule update --init --recursive --quiet

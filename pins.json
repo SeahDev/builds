@@ -14,6 +14,13 @@
     "asset": "ipapatch.macos-arm64",
     "sha256": "ba5030d329116164866fd60597917119bba325f26da12f01694606deb0aa2f5e"
   },
+  "rosiecord": {
+    "name": "rosiecord",
+    "about": "Icon packs bundled into Distra.",
+    "repo": "acquitelol/rosiecord",
+    "branch": "master",
+    "commit": "4a9761988c85ad62b1244780b787b43f3d5fd126"
+  },
   "theos": {
     "name": "Theos",
     "about": "Builds NeoFreeBird's tweak.",

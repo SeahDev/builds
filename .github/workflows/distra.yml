@@ -1,0 +1,105 @@
+# Distra (Discord), built from Distra-client/Distra-iOS.
+# Adapted from its build.yml: tweak and IPA in one job, no releases.
+name: Distra
+run-name: Distra ${{ inputs.ref || '(default branch)' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      ipa_url:
+        description: Direct link to the decrypted Discord IPA
+        required: true
+        type: string
+      ref:
+        description: Distra-iOS tag, branch or commit to build (blank builds the default branch)
+        default: ""
+        type: string
+      icon_packs:
+        description: Bundle rosiecord's icon packs (Plumpy, Iconsax)
+        default: true
+        type: boolean
+      bundle_id:
+        description: Bundle ID for a side-by-side install (blank keeps Discord's)
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ${{ vars.MAC_RUNNER || 'xcode-27' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/mask-inputs
+
+      - name: Check out Distra
+        uses: actions/checkout@v7
+        with:
+          repository: Distra-client/Distra-iOS
+          ref: ${{ inputs.ref }}
+          path: src
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: src/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Build the JS bundle and built-in plugins
+        working-directory: src
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir builtin-plugins install --frozen-lockfile
+          pnpm build:release
+
+      - uses: ./.github/actions/setup-tools
+      - uses: ./.github/actions/setup-theos
+
+      # build-ipa.py wants the rootful package.
+      - name: Build the tweak
+        working-directory: src
+        run: make -C tweak package FINALPACKAGE=1
+
+      - name: Download Discord
+        id: ipa
+        uses: ./.github/actions/fetch-ipa
+        with:
+          url: ${{ inputs.ipa_url }}
+          out: discord.ipa
+
+      - name: Fetch icon packs
+        if: inputs.icon_packs
+        run: |
+          # At the commit pinned in pins.json.
+          repo=$(jq -r .rosiecord.repo pins.json)
+          commit=$(jq -r .rosiecord.commit pins.json)
+          git init -q rosiecord
+          git -C rosiecord fetch -q --depth 1 "https://github.com/$repo" "$commit"
+          git -C rosiecord checkout -q FETCH_HEAD
+
+      - name: Build the IPA
+        id: out
+        env:
+          APP_VERSION: ${{ steps.ipa.outputs.version }}
+          BUNDLE_ID: ${{ inputs.bundle_id }}
+        run: |
+          # <Tweak>_<tweak version>_<App>_<app version>.ipa
+          version=$(jq -r .version src/package.json)
+          out="Distra_${version}_Discord_${APP_VERSION}.ipa"
+          args=(--ipa discord.ipa --deb src/tweak/packages/*_iphoneos-arm.deb --output "$out")
+          if [ -d rosiecord/Packs ]; then
+            for pack in rosiecord/Packs/*/; do args+=(--icon-pack "$pack"); done
+          fi
+          if [ -n "$BUNDLE_ID" ]; then args+=(--bundle-id "$BUNDLE_ID" --name Distra); fi
+          python3 src/scripts/build-ipa.py "${args[@]}"
+          echo "ipa=$out" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.out.outputs.ipa }}
+          path: ${{ steps.out.outputs.ipa }}
+          archive: false
+          if-no-files-found: error

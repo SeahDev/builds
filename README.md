@@ -12,6 +12,7 @@ release upstream is picked up by the next build.
 | `neofreebird.yml` | X | [NeoFreeBird/app](https://github.com/NeoFreeBird/app) |
 | `ytkace.yml` | YouTube | [itzzace/ytkace](https://github.com/itzzace/ytkace) |
 | `infuseplus.yml` | Infuse | [dayanch96/InfusePlus](https://github.com/dayanch96/InfusePlus) releases |
+| `distra.yml` | Discord | [Distra-client/Distra-iOS](https://github.com/Distra-client/Distra-iOS) |
 
 ## File names
 
@@ -24,6 +25,7 @@ Every workflow names its IPA
 | Sparkle | `Sparkle_1.6.1_Instagram_454.1.0.ipa` | `_FLEX`, `_no-extensions` |
 | NeoFreeBird | `NeoFreeBird_7.3.1_X_12.42.1.ipa` | `Twitter` in place of `X` with Twitter branding |
 | InfusePlus | `InfusePlus_2.6_Infuse_8.5.10.ipa` | |
+| Distra | `Distra_0.1.4_Discord_354.0.ipa` | |
 
 Sidestash reads the tweak version from these names on its own.
 
@@ -63,11 +65,12 @@ same change. Compare with the upstream workflow first:
 - NeoFreeBird: `.github/workflows/build.yml`
 - YTKACE: `.github/workflows/build-deb.yml` and `build-ipa.yml`
 - InfusePlus: the asset name `*_iphoneos-arm.deb` in its releases
+- Distra: `.github/workflows/build.yml` and `scripts/build-ipa.py`
 
 ## Pinned tools
 
 Outside code the builds download is pinned in `pins.json` to an exact commit
-or release: Theos, the iOS SDKs, cyan and ipapatch. Nothing their
+or release: Theos, the iOS SDKs, cyan, ipapatch and rosiecord. Nothing their
 authors change reaches your IPAs until the pin moves. Sidestash checks the pins
 against upstream, shows new versions under **Updates**, and its **Update** button
 commits the new pin here (its token needs Contents: Read and write on this repo).
